@@ -1,0 +1,159 @@
+//
+// Created by Anmol Dayal Dhiman on 12/04/26.
+//
+
+/* Details about decorator pattern
+ *
+ *
+ */
+/* Problem Statement:
+ *  StarBuzz coffee shop has expanded with new options
+ *  Earlier they had few coffee types. Now they are also allowing few condiments extra such as milk soy whip
+ */
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Beverage;
+
+// Types of coffee available
+class Expresso;
+class HouseBlend;
+class Decaf;
+class DarkRoast;
+
+// Types of decorators
+class CondimentDecorator;
+class Mocha;
+class Milk;
+class Soy;
+
+class Beverage {
+public:
+    virtual ~Beverage() = default;
+    virtual double cost() = 0;
+    virtual std::string getDescription() = 0;
+};
+
+class Expresso final : public Beverage {
+    private:
+    double costPrice = 10.0;
+    public:
+    double cost() override {
+        return this->costPrice;
+    }
+    std::string getDescription() override {
+        return " Expresso ";
+    }
+};
+
+class HouseBlend final : public Beverage {
+private:
+    double costPrice = 20.0;
+public:
+    double cost() override {
+        return this->costPrice;
+    }
+    std::string getDescription() override {
+        return " Houseblend ";
+    }
+};
+
+class Decaf final : public Beverage {
+private:
+    double costPrice = 5.0;
+public:
+    double cost() override {
+        return this->costPrice;
+    }
+    std::string getDescription() override {
+        return " Decaf ";
+    }
+};
+
+class DarkRoast final : public Beverage {
+private:
+    double costPrice = 30.0;
+public:
+    double cost() override {
+        return this->costPrice;
+    }
+    std::string getDescription() override {
+        return " DarkRoast ";
+    }
+};
+
+// Definitions for all the condiments
+
+class CondimentDecorator : public Beverage {
+    protected:
+        Beverage *beverage;
+        double costPrice;
+    public:
+         CondimentDecorator(Beverage *beverage) {
+            this->beverage = beverage;
+        }
+};
+
+class Soy final : public CondimentDecorator {
+    double costPrice = 1.0;
+    public:
+    explicit Soy(Beverage *beverage): CondimentDecorator(beverage){
+        this->beverage = beverage;
+    }
+
+
+    double cost() override {
+        return beverage->cost() + costPrice;
+    }
+
+    string getDescription() override {
+        return beverage->getDescription()+ ", Soy ";
+    }
+};
+
+class Milk final : public CondimentDecorator {
+    double costPrice = 5.0;
+public:
+    explicit Milk(Beverage *beverage): CondimentDecorator(beverage){
+        this->beverage = beverage;
+    }
+
+    double cost() override {
+        return beverage->cost() + costPrice;
+    }
+
+    string getDescription() override {
+        return beverage->getDescription()+ ", Milk ";
+    }
+};
+
+class Mocha final : public CondimentDecorator {
+    double costPrice = 10;
+public:
+    explicit Mocha(Beverage *beverage): CondimentDecorator(beverage){
+        this->beverage = beverage;
+    }
+
+    double cost() override {
+        return beverage->cost() + costPrice;
+    }
+    string getDescription() override {
+        return beverage->getDescription()+ ", Mocha ";
+    }
+};
+
+int main() {
+    Beverage* beverage = new Expresso();
+    cout << beverage->getDescription() << " $" << beverage->cost() << endl;
+
+    Beverage* beverage2 = new HouseBlend();
+    beverage2 = new Mocha(beverage2);
+    beverage2 = new Mocha(beverage2);
+
+    cout << beverage2->getDescription() << " $" << beverage2->cost() << endl;
+
+    return 0;
+}
